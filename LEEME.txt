@@ -1,0 +1,27 @@
+BE-TO · Prototipo navegable
+
+CÓMO ABRIRLO
+  Descomprime la carpeta y abre index.html en el navegador (doble clic).
+
+ESTRUCTURA
+  index.html            pantallas
+  styles.css            estilos
+  script.js             navegación, ventanas y temporizador
+  assets/               imágenes y fuentes
+  descargar_assets.py   opcional: trae las imágenes originales de Figma
+
+IMÁGENES
+  Las de assets/ son provisionales: las mascotas de leer, saltar, señalar y lupa salen de
+  tus archivos adjuntos (con el fondo recortado); el resto son recortes de capturas del
+  Figma a baja resolución. Para usar las originales ejecuta:  python descargar_assets.py
+  (antes del 22 de diciembre de 2026; luego los enlaces caducan).
+  Revisa el resultado; si alguna original trae fondo blanco o se ve distinta, restaura la
+  del ZIP o expórtala desde Figma con el mismo nombre.
+
+AÑADIDOS QUE NO ESTABAN CONECTADOS EN FIGMA
+  - Todas las opciones de minutos abren el temporizador (play, pausa, reiniciar, detener).
+  - "Personaliza" pide los minutos.
+  - Al terminar el tiempo (o desde el menú de tres puntos > Marcar como completado)
+    aparece la pantalla amarilla "¡Excelente!".
+  - Metas del día y eventos se pueden marcar; el mapa permite tocar pines y buscar.
+  - Íconos, mapa y fondos están recreados con CSS/SVG.

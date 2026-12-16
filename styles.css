@@ -1,0 +1,152 @@
+/* Fuentes */
+@font-face{font-family:'Fredoka';font-weight:400;font-display:swap;src:url(assets/fonts/fredoka-400.woff2) format('woff2')}
+@font-face{font-family:'Fredoka';font-weight:500;font-display:swap;src:url(assets/fonts/fredoka-500.woff2) format('woff2')}
+@font-face{font-family:'Fredoka';font-weight:600;font-display:swap;src:url(assets/fonts/fredoka-600.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:300;font-display:swap;src:url(assets/fonts/plus-jakarta-sans-300.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:400;font-display:swap;src:url(assets/fonts/plus-jakarta-sans-400.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:500;font-display:swap;src:url(assets/fonts/plus-jakarta-sans-500.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:600;font-display:swap;src:url(assets/fonts/plus-jakarta-sans-600.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:400;font-display:swap;src:url(assets/fonts/montserrat-400.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:700;font-display:swap;src:url(assets/fonts/montserrat-700.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url(assets/fonts/inter-700.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:200;font-style:italic;font-display:swap;src:url(assets/fonts/plus-jakarta-sans-200i.woff2) format('woff2')}
+
+/* ---------- Base ---------- */
+:root{
+  --main:#f85e59; --soft:#f89e9e; --card:#f9e3df; --hello:#f85e59; --bubble:#f8a7a7;
+  --bg:radial-gradient(130% 42% at 50% 20%,#f8c4c6 35%,transparent 100%),linear-gradient(180deg,#fbe9e9 0%,#f8c6c8 30%,#f7dbdf 72%,#f9e4e8 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden}
+body{background:#2b2527;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#000}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid #007b91;outline-offset:2px}
+#viewport{position:fixed;inset:0}
+/* Lienzo fijo de 440×956 (igual que Figma); script.js lo escala a la ventana */
+#phone{position:absolute;left:50%;top:50%;width:440px;height:956px;overflow:hidden;border-radius:36px;background:#fff;transform:translate(-50%,-50%) scale(var(--scale,1))}
+.screen{position:absolute;inset:0;background:var(--bg);animation:fade .25s ease}
+.yellow{--main:#ffd54f;--soft:#ffe28a;--card:#fff1cd;--hello:#f4ba00;--bubble:#ffe29a;
+  --bg:linear-gradient(180deg,#fff1c9 0%,#ffe08a 30%,#fdecbc 75%,#fff0cc 100%)}
+.abs{position:absolute}
+.round{border-radius:50%}
+.shadow{border-radius:50%;background:rgba(90,30,30,.16);filter:blur(10px)}
+.float{animation:float 3.5s ease-in-out infinite}
+.card{background:var(--card);border:1px solid #d9d0ce;box-shadow:1.5px 1.5px 2px #0002;border-radius:22px;transition:transform .12s}
+button.card:active,.level:active,.pill:active{transform:scale(.97)}
+
+/* ---------- Inicio ---------- */
+.hello{font:700 16px/20px Inter,sans-serif;color:var(--hello)}
+.bubble{width:104px;height:66px;border-radius:50%;background:var(--bubble);box-shadow:1px 1px 3px #0002;display:grid;place-items:center;font-size:12px;font-weight:500;color:#282828}
+.bubble::after{content:"";position:absolute;left:46px;bottom:-9px;border:9px solid transparent;border-top:14px solid var(--bubble);border-bottom:0;transform:skewX(-30deg)}
+.pill{top:406px;width:175px;height:50px;border-radius:29px;background:var(--main);color:#fff;font:600 20px Fredoka,sans-serif}
+.pill.off{background:var(--soft)}
+.yellow .pill.off{opacity:.6;background:var(--main)}
+.challenge,.goal{left:23px;width:399px;height:102px;text-align:left}
+.challenge small,.goal small,.event small{position:absolute;display:block}
+.challenge small{left:30px;top:25px;font-weight:300;font-size:12.4px}
+.challenge strong{position:absolute;left:28px;top:40px;font:500 26.16px Fredoka,sans-serif;white-space:nowrap}
+.challenge.next strong{left:25px;top:18px;line-height:32px}
+.go{position:absolute;left:316px;top:18px;width:65px;height:65px;border-radius:50%;background:var(--main);display:grid;place-items:center}
+.go svg{width:34px;fill:none;stroke:#fff6e8;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.goal small{left:17px;top:14px;font-size:14px;font-weight:500}
+.goal strong{position:absolute;left:17px;top:25px;font:500 26.16px Fredoka,sans-serif}
+.goal em{position:absolute;left:303px;top:26px;font:500 26.16px 'Plus Jakarta Sans';font-style:normal}
+.goal .track,.goal .fill{position:absolute;left:11px;top:60px;height:27px;border-radius:14px;background:var(--soft)}
+.goal .fill{background:var(--main);animation:grow .7s ease}
+
+/* ---------- Barra de navegación ---------- */
+.tabbar{position:absolute;left:35px;top:885px;width:366px;height:58px;border-radius:37px;background:#fff;border:1px solid #e1e1e1}
+.tab{position:absolute;top:12px;height:32px;fill:#c9c9c9}
+.tab svg{display:block;height:32px}
+.tab.active{fill:var(--main)}
+.tab-home{left:84px}.tab-metrics{left:159px}
+.tab-profile{left:253px;top:10px;width:36px;height:36px;border-radius:50%;overflow:hidden;border:2px solid transparent}
+.tab-profile img{width:100%;height:100%;display:block;object-fit:cover}
+.tab-profile.active{border-color:var(--main)}
+
+/* ---------- Perfil y medallas ---------- */
+.mirror-card{left:41px;top:417px;width:355px;height:165px;border-radius:34px;background:#ca31313b;box-shadow:inset -1px -1px 2px #ffffff57,inset 1px 1px 2px #ff000033}
+.gear{width:29px;height:29px;fill:#fff}
+.menu{width:355px;height:86px;font-size:23.2px}
+.round-btn{width:58px;height:58px;border-radius:50%;background:#ffffff80;box-shadow:1.5px 1.5px 3px #0003}
+.round-btn[data-back]::after{content:"";position:absolute;left:25px;top:21px;width:15px;height:15px;border-left:3px solid #666;border-bottom:3px solid #666;transform:rotate(45deg)}
+.title{font:500 26.16px Fredoka,sans-serif;white-space:nowrap}
+.month{font:500 17.7px Fredoka,sans-serif}
+.medal{transition:transform .2s}.medal:hover{transform:scale(1.04)}
+.empty{width:104px;height:104px;border-radius:50%;background:#e3dada;border:1.5px dashed #999}
+
+/* ---------- Métricas ---------- */
+.metrics-title{left:49px;top:76px;width:328px;height:46px;border-radius:28px;border:1px solid #cacacd;background:#ffffff2e;box-shadow:1px 1px 2px #0004;display:grid;place-items:center;font-size:23.2px}
+.stat,.panel,.resume{border:1px solid #8888884a;border-radius:29px}
+.stat{width:173px;height:87px}
+.stat img{position:absolute;left:10px;top:13px;width:61px;height:61px}
+.stat p{position:absolute;left:75px;top:28px;font:400 13px/16px Fredoka,sans-serif;white-space:nowrap}
+.stat b{font-weight:500}
+.red{background:#ff000033}.blue{background:#00c0e833}.green{background:#7dd95633}.gold{background:#ffd54f33}
+.panel{width:173px;height:155px}
+.sleep{background:#7dd95633}.stress{background:#9cf0f942}
+.moon{left:18px;top:9px;width:15px;height:15px;fill:var(--main)}
+.lbl{font-size:10.1px;white-space:nowrap}
+.bar{position:absolute;width:24px;border-radius:8.5px;transform-origin:bottom;animation:rise .6s ease}
+.big{font:500 20.3px Fredoka,sans-serif}
+.resume{left:37px;top:358px;width:173px;height:327px;overflow:hidden;background:#ee00001a}
+.resume span{position:absolute;left:11px;top:70px;width:151px;font-size:13.5px;line-height:17px}
+.resume img{position:absolute;left:-76px;top:91px;width:310px;height:306px;max-width:none}
+.subtitle{font:500 17.2px Fredoka,sans-serif}
+.todo{width:347px;height:66px;border-radius:19px;text-align:left;padding-left:70px;font-size:16.9px}
+.todo .ic{position:absolute;left:8px;top:8px;width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.todo .ic svg{width:28px;height:28px;fill:var(--main)}
+.todo .ic svg.line{fill:none;stroke:var(--main);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.todo[aria-pressed=true]{text-decoration:line-through;opacity:.55}
+
+/* ---------- Temporizador ---------- */
+.t-name{left:0;top:160px;width:100%;text-align:center;font-size:29.8px;font-weight:600}
+.t-time{left:0;top:222px;width:100%;text-align:center;font-size:48px;line-height:68px;font-variant-numeric:tabular-nums}
+.t-time small{font-size:29.8px;margin-left:5px}
+.arc{left:-133px;top:310px;width:718px;height:745px;border-radius:50%;border:4px dashed #fffc;pointer-events:none}
+.t-msg{left:48px;top:754px;width:355px;height:87px;display:grid;place-items:center;font-size:21.7px}
+.ctl{width:62px;height:62px;border-radius:50%;background:var(--card);box-shadow:1.5px 1.5px 3px #0003;display:grid;place-items:center}
+.ctl svg{width:34px;height:34px;fill:#666}
+.ctl svg.line{fill:none;stroke:#666;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ctl.play{left:177px;top:853px;width:82px;height:82px;background:#fff}
+.ctl.play svg{width:40px;height:40px;fill:var(--main)}
+.i-pause,.playing .i-play{display:none}.playing .i-pause{display:inline}
+.dots i{display:block;width:8px;height:8px;border-radius:50%;background:#666;margin:2.5px auto}
+.menu-pop{right:23px;top:105px;z-index:3;background:#fff;border-radius:14px;box-shadow:0 4px 16px #0003}
+.menu-pop button{padding:14px 18px;font-size:14px}
+
+/* ---------- Ventanas inferiores ---------- */
+#backdrop{position:absolute;inset:0;background:#1d171999;animation:fade .2s ease}
+.sheet{position:absolute;left:15px;bottom:0;width:410px;overflow:hidden;border-radius:55px 55px 0 0;background:linear-gradient(180deg,#fff9f8,#fde0e0 70%,#fff3f3);animation:up .3s ease}
+.s-title{left:40px;top:30px;width:328px;height:40px;border-radius:28px;border:1px solid #cacacd;background:#f85e590f;box-shadow:1px 1px 2px #0004;display:grid;place-items:center;font:500 26.16px Fredoka,sans-serif}
+.level{width:176px;height:94px;border-radius:28px;border:1px solid #cacacd;background:#f85e590f;box-shadow:1px 1px 2px #0004;text-align:left;padding-left:19px;font:500 26.16px/30px Fredoka,sans-serif}
+.level i{display:block;font:italic 200 14.8px/20px 'Plus Jakarta Sans'}
+.talk{left:218px;top:318px;width:160px;height:118px;border-radius:50%;background:#fbc9c9;display:grid;place-items:center;text-align:center;padding:0 10px;font-size:16.9px;font-weight:500}
+.talk::before{content:"";position:absolute;left:4px;bottom:8px;border:8px solid transparent;border-right:24px solid #fbc9c9;transform:rotate(-30deg)}
+.cal{left:23px;top:30px;width:363.5px;height:265px;border-radius:36px;overflow:hidden;background:#fff;box-shadow:0 2px 12px #0002}
+.cal img{max-width:none}
+.event{left:31px;width:347px;height:66px;text-align:left;font-family:Montserrat,sans-serif}
+.event small{left:16px;top:13px;font-size:12.4px}
+.event strong{position:absolute;left:16px;top:27px;font-size:22.4px}
+.check{position:absolute;right:23px;top:15px;width:34px;height:34px;border-radius:50%;border:1px solid var(--main);background:#fff;display:grid;place-items:center;color:transparent;font-size:22px;font-weight:700}
+.event[aria-pressed=true] .check{color:var(--main)}
+.map{left:23px;top:25px;width:362px;height:260px;border-radius:48px 48px 0 0;overflow:hidden}
+.map svg{display:block}
+.pin{width:22px;height:30px;transition:transform .2s,opacity .2s}
+.pin b{display:block;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c)}
+.map .pin svg{position:absolute;left:5px;top:5px;width:12px;height:12px;fill:#fff}
+.pin.sel{transform:scale(1.45)}.pin.dim{opacity:.2}
+.map-foot{left:0;top:264px;width:100%;height:132px;background:#fbeeee}
+.search{left:18px;top:290px;width:266px;height:40px;border-radius:28px;background:#d9d9d9;display:flex;align-items:center;padding:0 14px 0 18px}
+.search input{flex:1;min-width:0;border:0;background:none;font:inherit;outline-offset:6px}
+.search svg{width:22px;fill:none;stroke:#1d1b20;stroke-width:2.2}
+.place{left:28px;top:342px;font-size:15px;font-weight:600}
+
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(100%)}}
+@keyframes float{50%{transform:translateY(-7px)}}
+@keyframes grow{from{width:0}}
+@keyframes rise{from{transform:scaleY(0)}}
+@media (max-width:500px){#phone{border-radius:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
